@@ -1,0 +1,605 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Gift for Salsabila Masayu 🌸</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FFF5F5;
+            background-image: radial-gradient(#ffe4e6 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow-x: hidden;
+        }
+        .font-aesthetic {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-cursive {
+            font-family: 'Sacramento', cursive;
+        }
+        .page {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            transition: all 0.6s ease-in-out;
+        }
+        .page.active {
+            display: flex;
+            animation: fadeIn 0.8s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Gift Animation */
+        .gift-bounce {
+            animation: giftBounce 2s infinite;
+        }
+        @keyframes giftBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.03); }
+        }
+        /* Custom Balloon Styles */
+        .balloon-pop {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .balloon-pop:active {
+            transform: scale(0.8);
+        }
+        /* Style scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff1f2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fecdd3;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fda4af;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-700">
+
+    <!-- Backsound System -->
+    <audio id="backsound" loop>
+        <source src="bernaung.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Custom Modal/Notification replace native alert -->
+    <div id="customAlert" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-6 rounded-3xl max-w-sm w-full text-center shadow-2xl border border-pink-100 transform scale-95 transition-transform duration-300">
+            <div class="text-pink-500 text-4xl mb-3"><i class="fa-solid fa-heart-crack"></i></div>
+            <h3 class="font-bold text-lg text-slate-800 mb-2">Eits, Tunggu Dulu!</h3>
+            <p id="customAlertMsg" class="text-sm text-slate-600 mb-5"></p>
+            <button onclick="closeAlert()" class="px-6 py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-full text-sm shadow-md transition-all">Oke, Paham! ✨</button>
+        </div>
+    </div>
+
+    <!-- PAGE 1: THE GIFT BOX (Kado Dibungkus) -->
+    <section id="page-1" class="page active flex-col items-center justify-center p-4">
+        <div class="bg-white/90 backdrop-blur-md p-8 rounded-[32px] max-w-md w-full border border-pink-100 shadow-xl text-center space-y-6">
+            <!-- Gift Icon Wrapper -->
+            <div onclick="startJourney()" class="relative w-32 h-32 mx-auto cursor-pointer gift-bounce group">
+                <div class="absolute inset-0 bg-pink-200 rounded-3xl blur-md opacity-50 group-hover:opacity-85 transition-opacity"></div>
+                <div class="relative w-full h-full bg-gradient-to-tr from-rose-300 to-pink-400 rounded-3xl shadow-lg border border-white flex items-center justify-center">
+                    <i class="fa-solid fa-gift text-white text-5xl"></i>
+                </div>
+                <!-- Ribbon Overlay -->
+                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-4 bg-white shadow-sm pointer-events-none"></div>
+                <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-4 bg-white shadow-sm pointer-events-none"></div>
+            </div>
+
+            <div class="space-y-3">
+                <h1 class="font-cursive text-pink-500 text-5xl font-semibold">Haiii Salsabila Masayu...</h1>
+                <p class="text-sm text-slate-600 leading-relaxed text-center">
+                    Ini adalah sedikit sesuatu yang bisa disebut "hadiah" kecil dari aku. Aku bukan siapa-siapa, mungkin bisa dibilang fans Sayu? Mungkin yaa hehehe.<br><br>
+                    Sebelumnya aku minta maaf karena di dalamnya terdapat foto-foto kamu yang aku ambil di IG dan TikTok tanpa izin 🙏<br><br>
+                    Aku harap Sayu menikmati website ini yaaa!
+                </p>
+            </div>
+
+            <button onclick="startJourney()" class="w-full py-3.5 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold rounded-full shadow-lg shadow-pink-200 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                Buka Hadiah <i class="fa-solid fa-sparkles ml-1"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 2: BIRTHDAY CELEBRATION BOX (Lilin & Balon) -->
+    <section id="page-2" class="page flex-col items-center justify-center p-4 relative">
+        <div id="sparkleArea" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+        
+        <div class="bg-white/95 backdrop-blur-md p-6 md:p-8 rounded-[32px] max-w-lg w-full border border-pink-100 shadow-xl text-center space-y-6 relative">
+            <h1 class="font-cursive text-pink-500 text-5xl font-semibold">Happy Birthday! 🎂</h1>
+
+            <!-- Step A: Tiup Lilin -->
+            <div id="candleStep" class="space-y-4">
+                <p class="text-sm font-semibold text-rose-500">Tiup lilinnya dulu yuk! (Klik lilin di atas kue)</p>
+                <div onclick="blowCandle()" class="relative inline-block cursor-pointer hover:scale-105 transition-transform">
+                    <div class="text-7xl">🎂</div>
+                    <span id="candleEmoji" class="absolute -top-6 left-1/2 -translate-x-1/2 text-3xl transition-opacity duration-500">🕯️</span>
+                </div>
+            </div>
+
+            <!-- Step B: Pecahkan Balon (Muncul setelah lilin ditiup) -->
+            <div id="balloonStep" class="hidden space-y-6">
+                <p class="text-sm font-semibold text-rose-500 animate-pulse">Sekarang, pecahkan 3 balon keberuntunganmu!</p>
+                <div class="flex justify-center gap-6 py-4">
+                    <!-- Balon 1 -->
+                    <div id="bal1" onclick="popBalloon('bal1')" class="balloon-pop w-14 h-18 bg-rose-400 rounded-t-full rounded-b-[30px] cursor-pointer flex items-center justify-center text-white relative shadow-md hover:scale-105 animate-bounce" style="animation-delay: 0.1s;">
+                        <span class="text-sm">🎈</span>
+                        <div class="absolute -bottom-3 w-0.5 h-6 bg-slate-300"></div>
+                    </div>
+                    <!-- Balon 2 -->
+                    <div id="bal2" onclick="popBalloon('bal2')" class="balloon-pop w-14 h-18 bg-amber-400 rounded-t-full rounded-b-[30px] cursor-pointer flex items-center justify-center text-white relative shadow-md hover:scale-105 animate-bounce" style="animation-delay: 0.3s;">
+                        <span class="text-sm">🎈</span>
+                        <div class="absolute -bottom-3 w-0.5 h-6 bg-slate-300"></div>
+                    </div>
+                    <!-- Balon 3 -->
+                    <div id="bal3" onclick="popBalloon('bal3')" class="balloon-pop w-14 h-18 bg-sky-400 rounded-t-full rounded-b-[30px] cursor-pointer flex items-center justify-center text-white relative shadow-md hover:scale-105 animate-bounce" style="animation-delay: 0.5s;">
+                        <span class="text-sm">🎈</span>
+                        <div class="absolute -bottom-3 w-0.5 h-6 bg-slate-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step C: Surat Doa (Muncul setelah balon habis) -->
+            <div id="poemStep" class="hidden text-left space-y-4">
+                <div class="border-b border-pink-100 pb-2">
+                    <p id="poemIntro" class="text-pink-600 font-bold text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-pink-50/50 rounded-2xl p-4 max-h-60 overflow-y-auto border border-pink-100/50 text-xs md:text-sm text-slate-600 space-y-3 leading-relaxed">
+                    <p id="poemParagraphs" class="whitespace-pre-line font-aesthetic"></p>
+                </div>
+                <button id="nextToPhotos" onclick="startPhotoSequence()" class="w-full py-3 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-full shadow-md transition-all hidden">
+                    Lihat Sesuatu ✨
+                </button>
+            </div>
+
+            <!-- Step D: Photo Sequence (Tiga foto bergantian) -->
+            <div id="photoSequenceStep" class="hidden space-y-4">
+                <div class="relative max-w-xs mx-auto aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-slate-100">
+                    <img id="sequenceImage" src="1000683844.jpg" alt="Sayu Photo" class="w-full h-full object-cover transition-opacity duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-12">
+                        <p id="sequenceCaption" class="text-white text-center font-cursive text-4xl font-semibold"></p>
+                    </div>
+                </div>
+                <button id="nextToPage3" onclick="goToPage(3)" class="w-full py-3 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-full shadow-md transition-all hidden">
+                    Lanjut Ya 🌸
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: UTBK MOTIVATIONAL BOX -->
+    <section id="page-3" class="page flex-col items-center justify-center p-4">
+        <div class="bg-white/95 backdrop-blur-md p-6 md:p-8 rounded-[32px] max-w-xl w-full border border-pink-100 shadow-xl space-y-6">
+            <h1 class="font-cursive text-pink-500 text-5xl font-semibold text-center">Keep Blooming 🌸</h1>
+            
+            <div class="space-y-4 text-xs md:text-sm text-slate-600 leading-relaxed max-h-96 overflow-y-auto pr-2">
+                <p>
+                    Haii Sayuu, tahun ini capek banget yaaa? Tapi aku yakin dibalik capeknya Sayu, Sayu pasti terus bermekaran layaknya sakura 🌸, yang mekarnya selalu indah meski banyak proses melelahkan dibalik itu semuaa.
+                </p>
+                <p>
+                    Sayu, aku mau ucapin "terima kasih" lagi untuk kamu yang sudah berjuang di UTBK tahun ini. Aku tidak bisa sepenuhnya bilang bahwa Sayu lolos atau tidak, karena siapa aku? Aku bukan animeh yah.
+                </p>
+                <p class="font-semibold text-pink-600">
+                    Tapi Sayu percayalah, berhasil atau gagal sejatinya kedua hal itu adalah "menang", tidak ada yang sia-sia bagaimanapun hasilnya.
+                </p>
+
+                <!-- Quote 1 -->
+                <div class="bg-rose-50 border-l-4 border-pink-400 p-3 rounded-r-xl italic text-pink-800 text-xs md:text-sm my-2">
+                    "Apa yang menjadi takdirmu tidak akan pernah melewatkanmu, dan apa yang melewatkanmu tidak akan pernah menjadi takdirmu."
+                </div>
+
+                <p>
+                    Dan Sayu gaakan gagal kok, meskipun tidak lolos, Sayu akan lebih kuat, Sayu akan lebih berkembang, Sayu semakin tidak kosong akan pengetahuan karena sudah belajar sebelumnya.
+                </p>
+
+                <!-- Quote 2 -->
+                <div class="bg-amber-50/50 border-l-4 border-amber-400 p-3 rounded-r-xl italic text-amber-800 text-xs md:text-sm my-2">
+                    "Bermimpilah setinggi mungkin, karena kalaupun kita jatuh, setidaknya kita jatuh diantara bintang-bintang" <br>
+                    <span class="text-[10px] font-semibold font-sans not-italic">— Ir. Soekarno</span>
+                </div>
+
+                <p>
+                    Sayu, tenang saja. Doa terbaik pasti aku langitkan untukmu! 🌟<br>
+                    <strong>Good luck Salsabila Masayu!</strong>
+                </p>
+
+                <div class="border-t border-rose-100 pt-3">
+                    <p class="font-semibold text-rose-600">Kalo kata Baskara,</p>
+                    <p class="italic text-slate-700">“Besok mungkin kita sampai.”</p>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Mungkin prosesnya bikin capek, mungkin jalannya panjang. Tapi siapa tahu, semua perjuangan yang kamu usahain hari ini sudah dekat dengan mimpi itu sendiri.
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="goToPage(4)" class="w-full py-3.5 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold rounded-full shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                Ada yang Mau Ngomong Nih 🤫
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 4: FICTIONAL BOYFRIEND GREETINGS (Husbu) -->
+    <section id="page-4" class="page flex-col items-center justify-center p-4">
+        <div class="bg-white/95 backdrop-blur-md p-6 md:p-8 rounded-[32px] max-w-xl w-full border border-pink-100 shadow-xl space-y-6">
+            <h1 class="font-cursive text-pink-500 text-5xl font-semibold text-center">Special Greetings ✨</h1>
+            <p class="text-center text-sm text-slate-500 -mt-2">Ada ucapan kejutan dari para pengawal fiksional favoritmu nih!</p>
+
+            <!-- Husbu List Card Grid -->
+            <div class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                <!-- William James Moriarty Box Card -->
+                <div class="bg-pink-50/50 rounded-2xl p-4 border border-pink-100 flex gap-4 items-start text-left">
+                    <img src="1000682526.jpg" alt="William James Moriarty" class="w-16 h-16 rounded-full object-cover border-2 border-pink-300 shrink-0">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-sm text-pink-600">William James Moriarty</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed italic">
+                            "Selamat ulang tahun, Salsabila Masayu. Terkadang rencana semesta sulit ditebak, namun ketangguhanmu menghadapi dunia adalah sebuah kebenaran mutlak yang sangat mengagumkan. Teruslah melangkah dengan keanggunanmu, bidadari kecilku."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Arion Box Card -->
+                <div class="bg-pink-50/50 rounded-2xl p-4 border border-pink-100 flex gap-4 items-start text-left">
+                    <img src="1000683894.jpg" alt="Arion" class="w-16 h-16 rounded-full object-cover border-2 border-pink-300 shrink-0">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-sm text-pink-600">Arion</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed italic">
+                            "Heei, selamat bertambah usia ya! Jangan terlalu memaksakan dirimu sampai kelelahan. Ingat, sesibuk atau secapek apa pun harimu, aku selalu ada di sisimu. Tersenyumlah, senyummu itu sumber semangatku, tahu!"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Caleb Box Card -->
+                <div class="bg-pink-50/50 rounded-2xl p-4 border border-pink-100 flex gap-4 items-start text-left">
+                    <img src="1000682503.jpg" alt="Caleb" class="w-16 h-16 rounded-full object-cover border-2 border-pink-300 shrink-0">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-sm text-pink-600">Caleb</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed italic">
+                            "Selamat hari kelahiran untuk seseorang yang sangat berharga. Perjalanan UTBK-mu kemarin, lelahmu, dan semua doamu tidak luput dari pandanganku. Aku bangga melihatmu berjuang sekuat ini. Berbahagialah hari ini dan seterusnya, Sayu."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="goToPage(5)" class="w-full py-3.5 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold rounded-full shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                Cek Portal Pengumuman <i class="fa-solid fa-globe"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 5: SIMULATED SNBP/UTBK PORTAL SYSTEM (Biru Resmi) -->
+    <section id="page-5" class="page flex-col items-center justify-center p-4">
+        <!-- Portal Container -->
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-blue-200">
+            <!-- Header Portal Resmi UTBK -->
+            <div class="bg-gradient-to-r from-blue-800 to-blue-900 text-white p-5 flex items-center gap-3">
+                <i class="fa-solid fa-graduation-cap text-yellow-400 text-3xl"></i>
+                <div class="text-left">
+                    <h2 class="font-bold text-sm tracking-wide">PORTAL SELEKSI NASIONAL PENERIMAAN MAHASISWA BARU</h2>
+                    <p class="text-[10px] text-blue-200">Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi</p>
+                </div>
+            </div>
+
+            <!-- Portal Body Form -->
+            <div id="utbkForm" class="p-6 space-y-4 text-left">
+                <h3 class="font-bold text-slate-800 text-sm border-b pb-2 mb-2">Informasi Registrasi Seleksi SNBT</h3>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap:</label>
+                        <input type="text" id="inputNama" placeholder="Salsabila Masayu" value="Salsabila Masayu" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-800 font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Universitas Impian:</label>
+                        <input type="text" id="inputUniv" placeholder="Universitas Sriwijaya" value="Universitas Sriwijaya" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-800 font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Program Studi:</label>
+                        <input type="text" id="inputProdi" placeholder="Contoh: Kedokteran, Manajemen, dll" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-800">
+                    </div>
+                </div>
+
+                <button onclick="prosesPengumuman()" class="w-full py-3 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-2 mt-4 shadow-md">
+                    <i class="fa-solid fa-magnifying-glass"></i> Lihat Hasil Seleksi
+                </button>
+            </div>
+
+            <!-- Successful Result Letter (Lolos!) -->
+            <div id="utbkResult" class="p-6 space-y-4 text-left hidden">
+                <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl flex items-start gap-3">
+                    <div class="w-6 h-6 bg-emerald-500 text-white rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-800 text-sm md:text-base">CONGRATULATIONS!</h4>
+                        <p class="text-xs text-emerald-700 font-medium mt-0.5">
+                            Selamat! Anda dinyatakan lulus Seleksi Nasional Berdasarkan Tes (SNBT) UTBK.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Detil Sertifikat -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2.5">
+                    <div class="grid grid-cols-3 pb-1 border-b border-slate-200">
+                        <span class="text-slate-500">Nama Peserta:</span>
+                        <span id="resNama" class="col-span-2 font-bold text-slate-800"></span>
+                    </div>
+                    <div class="grid grid-cols-3 pb-1 border-b border-slate-200">
+                        <span class="text-slate-500">PTN Tujuan:</span>
+                        <span id="resUniv" class="col-span-2 font-bold text-blue-700"></span>
+                    </div>
+                    <div class="grid grid-cols-3 pb-1 border-b border-slate-200">
+                        <span class="text-slate-500">Program Studi:</span>
+                        <span id="resProdi" class="col-span-2 font-bold text-slate-800"></span>
+                    </div>
+                    <div class="grid grid-cols-3">
+                        <span class="text-slate-500">Status Seleksi:</span>
+                        <span class="col-span-2 font-bold text-emerald-600">Diterima (Calon Mahasiswa Baru)</span>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-3 rounded-r-lg text-[11px] text-slate-600 leading-relaxed">
+                    <strong>Catatan Semesta:</strong> Perjuangan UTBK hebatmu hari ini pasti berbuah manis persis seperti ini. Aku mendoakanmu sepenuh hati agar layar kelulusan aslimu nanti dihiasi oleh warna hijau kebahagiaan ini!
+                </div>
+
+                <button onclick="goToPage(6)" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-lg text-xs transition-colors flex items-center justify-center gap-1">
+                    Lanjut <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 6: THE FINAL PLOT TWIST WITH JOHAN LIEBERT UNSRI ALMET -->
+    <section id="page-6" class="page flex-col items-center justify-center p-4">
+        <div class="bg-white/95 backdrop-blur-md p-6 md:p-8 rounded-[32px] max-w-md w-full border border-pink-100 shadow-xl text-center space-y-5">
+            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-bold rounded-full animate-pulse">
+                💛 Kating Spesial Menunggu!
+            </span>
+            <h1 class="font-cursive text-pink-500 text-4xl font-semibold">Welcome to Campus Life!</h1>
+            
+            <div class="relative rounded-2xl overflow-hidden shadow-lg border-4 border-yellow-400 aspect-[1/1] bg-slate-100">
+                <img src="1000691242.jpg" alt="Johan Liebert Almet UNSRI" class="w-full h-full object-cover">
+            </div>
+
+            <div class="bg-yellow-50/50 border border-yellow-200 p-4 rounded-xl text-yellow-900 font-bold font-cursive text-3xl">
+                "Aku tunggu disini yaa cantik! 💛"
+            </div>
+
+            <button onclick="goToPage(7)" class="w-full py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-full shadow-lg transition-transform hover:-translate-y-0.5">
+                Terakhir Dari Aku...
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 7: OUTRO (Penutup) -->
+    <section id="page-7" class="page flex-col items-center justify-center p-4">
+        <div class="bg-white/90 backdrop-blur-md p-8 rounded-[32px] max-w-md w-full border border-pink-100 shadow-xl text-center space-y-6">
+            <div class="text-6xl animate-bounce">🌸</div>
+            <h1 class="font-cursive text-pink-500 text-5xl font-semibold">Thank You, Sayu!</h1>
+            
+            <div class="p-4 bg-pink-50 rounded-2xl border border-pink-100/50">
+                <p class="text-sm text-slate-700 leading-relaxed font-medium italic">
+                    "Terimakasih telah berkenan membaca website ini, kalo ngga suka hapus aja kak, marahin aku aja gapapa, semangat dan bahagia selalu, sayu!"
+                </p>
+            </div>
+
+            <div class="text-pink-400 text-lg space-x-1">
+                <i class="fa-solid fa-heart"></i>
+                <i class="fa-solid fa-sparkles"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-heart"></i>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let poppedCount = 0;
+        let activePhotoIndex = 0;
+
+        // Custom modal notification trigger
+        function showCustomAlert(msg) {
+            const alertBox = document.getElementById('customAlert');
+            const alertMsg = document.getElementById('customAlertMsg');
+            alertMsg.innerText = msg;
+            alertBox.classList.remove('hidden');
+            setTimeout(() => {
+                alertBox.classList.remove('opacity-0');
+                alertBox.querySelector('div').classList.remove('scale-95');
+            }, 50);
+        }
+
+        function closeAlert() {
+            const alertBox = document.getElementById('customAlert');
+            alertBox.classList.add('opacity-0');
+            alertBox.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 300);
+        }
+
+        // Navigation control
+        function goToPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + num).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Start Journey & Play music
+        function startJourney() {
+            const music = document.getElementById('backsound');
+            music.play().catch(() => console.log("Audio play deferred."));
+            goToPage(2);
+        }
+
+        // Tiup Lilin
+        function blowCandle() {
+            document.getElementById('candleEmoji').style.opacity = '0';
+            createSparkles(10);
+            setTimeout(() => {
+                document.getElementById('candleStep').classList.add('hidden');
+                document.getElementById('balloonStep').classList.remove('hidden');
+            }, 800);
+        }
+
+        // Pop Balon
+        function popBalloon(id) {
+            const balloon = document.getElementById(id);
+            if (!balloon.classList.contains('popped')) {
+                balloon.classList.add('popped');
+                balloon.style.opacity = '0';
+                balloon.style.transform = 'scale(0)';
+                poppedCount++;
+                createSparkles(30);
+
+                if (poppedCount >= 3) {
+                    setTimeout(() => {
+                        document.getElementById('balloonStep').classList.add('hidden');
+                        document.getElementById('poemStep').classList.remove('hidden');
+                        typePoem();
+                    }, 500);
+                }
+            }
+        }
+
+        // Sparkle generator
+        function createSparkles(count) {
+            const area = document.getElementById('sparkleArea');
+            for (let i = 0; i < count; i++) {
+                const sparkle = document.createElement('i');
+                sparkle.className = "fa-solid fa-sparkle absolute text-yellow-300 pointer-events-none text-xs";
+                sparkle.style.left = '50%';
+                sparkle.style.top = '40%';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 150 + 50;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                sparkle.animate([
+                    { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0) rotate(360deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 500,
+                    easing: 'ease-out',
+                    fill: 'forwards'
+                });
+
+                area.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1500);
+            }
+        }
+
+        // Typewriter effect for Zahra's poem
+        function typePoem() {
+            const introText = "maaf yaa sayu ini mungkin agak telat untuk mengucapkan selamat ulang tahun, jadi aku mau ngucapin ini aja-";
+            const poemText = `Terima kasih sudah bertahan sejauh ini.
+
+Selamat atas bertambahnya angka usia dan berkuranginya jatah hidup di dunia. Kamu adalah manusia yang paling dinantikan hadirnya yang tumbuh menjadi manusia kuat tangguh menghadapi dunia.
+
+Di depan sana kamu tidak akan pernah tahu seperti apa, semoga kamu selalu diberi ruang ikhlas dan rasa syukur yang lapang agar tenang selalu menghampiri dirimu.
+
+Mungkin hidup terlalu banyak memberimu luka yang selalu mampu kamu hadapi, semoga tahun-tahun selanjutnya luka itu luruh satu persatu diganti bahagia berlipat untukmu.
+
+Diantara banyaknya sedih bahkan sempit yang menghampirimu, semoga kamu selalu diberi alasan-alasan kecil yang mampu membangkitkan semangatmu untuk terus memperjuangkan mimpi baikmu.
+
+Segala lelah, sakit, yang selalu mampu kamu hadapi. Semoga kamu selalu berterimakasih kepada dirimu yang hebat itu.
+
+Di hari-hari sebelumnya, sekarang dan selanjutnya ku doakan selalu. Semoga Tuhan selalu menjagamu, semoga Tuhan selalu menuntunmu, semoga Tuhan selalu memberi izin semesta memihak hidupmu. Semoga hidupmu berteman dengan perasaan lapang untuk apapun yang belum diberi untukmu.`;
+
+            let i = 0, j = 0;
+            const introEl = document.getElementById('poemIntro');
+            const poemEl = document.getElementById('poemParagraphs');
+
+            function typeIntro() {
+                if (i < introText.length) {
+                    introEl.innerHTML += introText.charAt(i);
+                    i++;
+                    setTimeout(typeIntro, 35);
+                } else {
+                    setTimeout(typeBody, 400);
+                }
+            }
+
+            function typeBody() {
+                if (j < poemText.length) {
+                    poemEl.innerHTML += poemText.charAt(j);
+                    poemEl.scrollTop = poemEl.scrollHeight;
+                    j++;
+                    setTimeout(typeBody, 15);
+                } else {
+                    document.getElementById('nextToPhotos').classList.remove('hidden');
+                }
+            }
+            typeIntro();
+        }
+
+        // Photo sequence list
+        const photoSeqData = [
+            { src: '1000683844.jpg', caption: 'cantik' },
+            { src: '1000683841.jpg', caption: 'imut' },
+            { src: '1000683845.jpg', caption: 'manusia baik' }
+        ];
+
+        function startPhotoSequence() {
+            document.getElementById('poemStep').classList.add('hidden');
+            document.getElementById('photoSequenceStep').classList.remove('hidden');
+            runPhotoSequence();
+        }
+
+        function runPhotoSequence() {
+            if (activePhotoIndex < photoSeqData.length) {
+                const imgNode = document.getElementById('sequenceImage');
+                const capNode = document.getElementById('sequenceCaption');
+
+                imgNode.style.opacity = '0';
+                setTimeout(() => {
+                    imgNode.src = photoSeqData[activePhotoIndex].src;
+                    capNode.innerText = photoSeqData[activePhotoIndex].caption;
+                    imgNode.style.opacity = '1';
+                    activePhotoIndex++;
+                    setTimeout(runPhotoSequence, 2500);
+                }, 400);
+            } else {
+                document.getElementById('nextToPage3').classList.remove('hidden');
+            }
+        }
+
+        // Simulated UTBK checking process
+        function prosesPengumuman() {
+            const nama = document.getElementById('inputNama').value.trim();
+            const univ = document.getElementById('inputUniv').value.trim();
+            const prodi = document.getElementById('inputProdi').value.trim();
+
+            if (!nama || !univ || !prodi) {
+                showCustomAlert("Wah, datanya diisi lengkap dulu yaa Sayu biar kartunya ke-generate!");
+                return;
+            }
+
+            document.getElementById('resNama').innerText = nama.toUpperCase();
+            document.getElementById('resUniv').innerText = univ.toUpperCase();
+            document.getElementById('resProdi').innerText = prodi.toUpperCase();
+
+            document.getElementById('utbkForm').classList.add('hidden');
+            document.getElementById('utbkResult').classList.remove('hidden');
+            createSparkles(40);
+        }
+    </script>
+</body>
+</html>
+
+```
